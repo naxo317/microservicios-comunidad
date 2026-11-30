@@ -2,6 +2,7 @@ package com.cine_teatro.comunidad.service;
 import com.cine_teatro.comunidad.dto.*;import com.cine_teatro.comunidad.model.*;import com.cine_teatro.comunidad.repository.*;import com.cine_teatro.comunidad.exception.ApiException;
 import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import org.springframework.http.HttpStatus;import java.time.Instant;import java.util.*;
 @Service @Transactional public class ComunidadService {
+
 private final PublicacionRepository publicaciones;private final ComentarioRepository comentarios;private final ReaccionRepository reacciones;private final RepublicacionRepository republicaciones;private final ReporteRepository reportes;
 public ComunidadService(PublicacionRepository p,ComentarioRepository c,ReaccionRepository r,RepublicacionRepository rp,ReporteRepository re){publicaciones=p;comentarios=c;reacciones=r;republicaciones=rp;reportes=re;}
 private ApiException error(HttpStatus s,String m){return new ApiException(s,m);}
