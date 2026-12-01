@@ -23,15 +23,27 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 .authorizeHttpRequests(auth -> auth
+
+                        // Permitir acceso a Swagger
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs/**"
+                        ).permitAll()
+
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                         .requestMatchers(HttpMethod.GET,
                                 "/api/v1/comunidad/publicaciones",
                                 "/api/v1/comunidad/publicaciones/{id}",
                                 "/api/v1/comunidad/publicaciones/{id}/comentarios",
                                 "/api/v1/comunidad/publicaciones/{id}/contadores"
                         ).permitAll()
+
                         .requestMatchers(HttpMethod.PATCH,
                                 "/api/v1/comunidad/**").hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
 
