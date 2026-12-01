@@ -1,0 +1,14 @@
+# Excluido del contexto de construcción de Docker
+target/
+.git
+.idea/
+*.md
+
+# Datos locales y registros
+data/
+*.log
+
+# Archivos privados
+.env
+.env.*
+application-local.properties
